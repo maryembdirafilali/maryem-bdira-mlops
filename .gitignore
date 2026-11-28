@@ -1,0 +1,36 @@
+# environnement virtuel
+venv/
+.venv/
+env/
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+
+# modeles generes
+*.pkl
+*.joblib
+*.h5
+*.pt
+*.onnx
+models/
+
+# donnees volumineuses (ajoute ici le nom de ton gros fichier de donnees)
+data/
+*.parquet
+*.zip
+
+# configuration sensible
+.env
+*.env
+secrets/
+*.pem
+*.key
+.prefect/
+
+# fichiers temporaires et logs
+project_clone/
+*.log
+nohup.out
