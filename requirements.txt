@@ -8,3 +8,4 @@ fastapi
 uvicorn
 joblib
 prefect
+mlflow==2.17.2

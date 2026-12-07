@@ -126,13 +126,13 @@ def make_prediction(data: PredictionInput):
         )
 
         return {
-            "prediction": prediction,
-            "result": (
-                "Customer will leave the bank"
-                if prediction == 1
-                else "Customer will stay with the bank"
-            )
-        }
+    "prediction": "Churn" if prediction == 1 else "Not Churn",
+    "result": (
+        "The customer is likely to leave the bank."
+        if prediction == 1
+        else "The customer is likely to stay with the bank."
+    )
+}
 
     except Exception as e:
 

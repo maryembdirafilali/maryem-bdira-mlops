@@ -1,4 +1,3 @@
-
 import streamlit as st
 import requests
 
@@ -13,7 +12,10 @@ st.set_page_config(
 )
 
 st.title("Bank Customer Churn Prediction")
-st.write("Enter customer information to predict whether the customer will leave the bank.")
+st.write(
+    "Enter customer information to predict whether "
+    "the customer will leave the bank."
+)
 
 # Vérification de l'état de l'API
 st.sidebar.title("API Status")
@@ -101,7 +103,7 @@ with st.form("prediction_form"):
     submitted = st.form_submit_button("Predict Churn")
 
 
-# Envoyer les données à FastAPI
+# Envoyer les données uniquement après le clic
 if submitted:
 
     data = {
@@ -128,20 +130,31 @@ if submitted:
 
         if response.status_code == 200:
 
-            result = response.json()["prediction"]
+            prediction = response.json()["prediction"]
 
-            if result == 1:
-                st.error("The customer is likely to leave the bank.")
+            # Convertir la prédiction en texte
+            if str(prediction).strip().lower() in ["1", "churn"]:
+                result = "Churn"
+                st.error(
+                    "The customer is likely to leave the bank."
+                )
             else:
-                st.success("The customer is likely to stay with the bank.")
+                result = "Not Churn"
+                st.success(
+                    "The customer is likely to stay with the bank."
+                )
 
             st.metric("Prediction", result)
 
         elif response.status_code == 422:
-            st.error("Invalid input data. Check the API schema.")
+            st.error(
+                "Invalid input data. Check the API schema."
+            )
 
         else:
             st.error(f"API error: {response.status_code}")
+            st.write(response.text)
 
-    except requests.exceptions.RequestException:
+    except requests.exceptions.RequestException as e:
         st.error("Unable to connect to the FastAPI server.")
+        st.write(str(e))

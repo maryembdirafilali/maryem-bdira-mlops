@@ -34,3 +34,7 @@ secrets/
 project_clone/
 *.log
 nohup.out
+mlflow.db
+mlruns/
+mlartifacts/
+mlflow.log
